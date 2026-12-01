@@ -21,8 +21,23 @@ def emit() -> None:
         f.write(LINE + "\n")
 
 
+def confirm() -> None:
+    """Re-read /output/entry.txt and exit 1 unless it matches LINE exactly."""
+    with open(OUTPUT, "r", encoding="utf-8") as f:
+        content = f.read()
+    if content != LINE + "\n":
+        raise SystemExit(1)
+
+
+def report() -> None:
+    """Print the entry's character count."""
+    print(f"entry: {len(LINE)} chars (max {MAX})")
+
+
 def main() -> None:
     emit()
+    confirm()
+    report()
 
 
 if __name__ == "__main__":
